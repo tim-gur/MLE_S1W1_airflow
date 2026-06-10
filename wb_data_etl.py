@@ -229,11 +229,11 @@ def load(data: pd.DataFrame):
             'wb_statistic_etl',
             con=db_engine,
             index=True,
-            if_exists='insert' # append
+            if_exists='append' # append
         )
         logging.info(LOG_FORMAT + 'Loading status: OK')
-    except:
-        logging.info(LOG_FORMAT + 'Loading status: FAIL')
+    except Exception as e:
+        logging.exception(LOG_FORMAT + f'Loading status: FAIL - {e}')
 
 def prepare_wb_data() -> None:
     """ETL-pipeline for WorldBank Dataset"""
